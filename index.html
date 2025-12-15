@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRC Wisdom - AI-Powered Governance Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32',
+                        'primary-dark': '#1B5E20',
+                        'light-green': '#D2EDCE',
+                        'light-green-bg': '#E8F5E9',
+                        'dark-bg': '#1e293b',
+                        'dark-text': '#475569',
+                        'light-text': '#64748b',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fadeIn': 'fadeIn 0.5s ease',
+                        'fadeInUp': 'fadeInUp 1s ease',
+                        'shimmer': 'shimmer 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeIn: {
+                            'from': { opacity: '0', transform: 'translateY(10px)' },
+                            'to': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeInUp: {
+                            'from': { opacity: '0', transform: 'translateY(30px)' },
+                            'to': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .gradient-bg {
+                background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 50%, #D2EDCE 100%);
+            }
+            .nav-gradient {
+                background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 50%, #D2EDCE 100%);
+            }
+            .demo-gradient {
+                background: linear-gradient(135deg, #2E7D32, #4CAF50);
+            }
+            .demo-shimmer::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+                animation: shimmer 2s infinite;
+            }
+            .top-accent::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, #2E7D32, #4CAF50);
+            }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Navigation -->
+    <nav class="nav-gradient backdrop-blur-md py-3 px-8 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="logo flex items-center gap-2 text-dark-bg text-xl font-semibold">
+               <img src="logo.png" alt="GRC Wisdom Logo" class="logo">
+            </div>
+            <ul class="nav-links hidden md:flex gap-8 list-none">
+                <li><a href="#home" class="text-dark-text font-medium hover:text-primary transition-colors">Home</a></li>
+                <li><a href="#products" class="text-dark-text font-medium hover:text-primary transition-colors">Products</a></li>
+                <li><a href="#solutions" class="text-dark-text font-medium hover:text-primary transition-colors">Solutions</a></li>
+                <li><a href="#pricing" class="text-dark-text font-medium hover:text-primary transition-colors">Pricing</a></li>
+            </ul>
+            <button class="btn-primary bg-primary text-white py-2 px-5 rounded-lg font-semibold hover:bg-primary-dark hover:-translate-y-1 transition-all shadow-lg hover:shadow-xl shadow-primary/30" id="nav-get-started-btn">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero gradient-bg min-h-screen flex items-center py-8 px-4" id="home">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="hero-text px-8 animate-fadeInUp">
+                <span class="hero-badge bg-primary text-white py-2 px-4 rounded-full text-sm font-semibold tracking-wide mb-6 inline-block shadow-md shadow-primary/20">AI-POWERED GRC SOLUTIONS</span>
+                <h1 class="text-4xl md:text-5xl font-bold text-dark-bg mb-6 leading-tight">Simplify Governance, Risk & Compliance with Intelligent Automation</h1>
+                <p class="text-xl text-dark-text mb-10 leading-relaxed">Trusted by thousands of organizations worldwide, GRC Wisdom combines enterprise-grade capabilities with intuitive design. Streamline your compliance processes, mitigate risks effectively, and make data-driven decisions with our AI-powered platform.</p>
+                <div class="hero-buttons flex gap-4 mb-10">
+                    <button class="btn-primary bg-primary text-white py-3 px-6 rounded-lg font-semibold hover:bg-primary-dark hover:-translate-y-1 transition-all shadow-lg hover:shadow-xl shadow-primary/30" id="hero-get-started-btn">Get Started Free</button>
+                    <button class="btn-secondary border-2 border-primary text-primary py-3 px-6 rounded-lg font-semibold hover:bg-primary hover:text-white transition-all" id="request-demo-btn">Request Demo</button>
+                </div>
+                <div class="stats flex justify-between">
+                    <div class="stat-item text-center">
+                        <span class="stat-number block text-3xl font-bold text-primary">10K+</span>
+                        <span class="stat-label text-sm text-light-text">Organizations</span>
+                    </div>
+                    <div class="stat-item text-center">
+                        <span class="stat-number block text-3xl font-bold text-primary">99.9%</span>
+                        <span class="stat-label text-sm text-light-text">Uptime</span>
+                    </div>
+                    <div class="stat-item text-center">
+                        <span class="stat-number block text-3xl font-bold text-primary">24/7</span>
+                        <span class="stat-label text-sm text-light-text">Support</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image flex justify-center items-center animate-float">
+                <div class="interactive-demo bg-white rounded-2xl p-8 shadow-2xl max-w-md w-full text-center border border-light-green-bg relative top-accent">
+                    <div class="demo-header mb-6">
+                        <h3 class="text-2xl font-bold text-dark-bg mb-2">Experience GRC Wisdom</h3>
+                        <p class="text-light-text">See how AI transforms complex GRC processes</p>
+                    </div>
+                    
+                    <div class="demo-container bg-gray-50 rounded-xl p-6 mb-6 min-h-[200px] flex flex-col justify-center border border-light-green-bg">
+                        <div class="demo-step active animate-fadeIn" id="step1">
+                            <h4 class="text-dark-bg font-semibold mb-4">Risk Assessment</h4>
+                            <p class="text-light-text mb-4 text-sm">Our AI analyzes your organization's risk profile based on industry, size, and compliance requirements.</p>
+                            <div class="demo-visualization demo-gradient rounded-lg h-28 flex items-center justify-center text-white font-bold relative overflow-hidden demo-shimmer">
+                                AI Analyzing Risk Factors...
+                            </div>
+                        </div>
+                        
+                        <div class="demo-step hidden animate-fadeIn" id="step2">
+                            <h4 class="text-dark-bg font-semibold mb-4">Compliance Mapping</h4>
+                            <p class="text-light-text mb-4 text-sm">Automatically map your controls to relevant regulations and standards.</p>
+                            <div class="demo-visualization demo-gradient rounded-lg h-28 flex items-center justify-center text-white font-bold relative overflow-hidden demo-shimmer">
+                                Mapping Controls to Standards...
+                            </div>
+                        </div>
+                        
+                        <div class="demo-step hidden animate-fadeIn" id="step3">
+                            <h4 class="text-dark-bg font-semibold mb-4">Risk Visualization</h4>
+                            <p class="text-light-text mb-4 text-sm">Visualize risk exposure across your organization with interactive heatmaps.</p>
+                            <div class="demo-visualization demo-gradient rounded-lg h-28 flex items-center justify-center text-white font-bold relative overflow-hidden demo-shimmer">
+                                Generating Risk Heatmap...
+                            </div>
+                        </div>
+                        
+                        <div class="demo-step hidden animate-fadeIn" id="step4">
+                            <h4 class="text-dark-bg font-semibold mb-4">AI Recommendations</h4>
+                            <p class="text-light-text mb-4 text-sm">Receive actionable insights to improve your GRC posture.</p>
+                            <div class="demo-visualization demo-gradient rounded-lg h-28 flex items-center justify-center text-white font-bold relative overflow-hidden demo-shimmer mb-4">
+                                Generating Recommendations...
+                            </div>
+                            <div class="demo-results hidden text-left bg-white p-4 rounded-lg shadow-sm mt-4 border-l-4 border-primary" id="demoResults">
+                                <h5 class="text-dark-bg font-semibold mb-2">Your GRC Insights:</h5>
+                                <ul class="list-none ml-0">
+                                    <li class="py-1 text-dark-text relative pl-5 text-sm"><span class="text-primary absolute left-0 font-bold">✓</span> High-risk areas identified in IT Security</li>
+                                    <li class="py-1 text-dark-text relative pl-5 text-sm"><span class="text-primary absolute left-0 font-bold">✓</span> 3 compliance gaps detected in Data Privacy</li>
+                                    <li class="py-1 text-dark-text relative pl-5 text-sm"><span class="text-primary absolute left-0 font-bold">✓</span> Automated control testing scheduled</li>
+                                    <li class="py-1 text-dark-text relative pl-5 text-sm"><span class="text-primary absolute left-0 font-bold">✓</span> Risk mitigation plan generated</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-progress flex justify-center my-4">
+                        <div class="progress-dot active w-2.5 h-2.5 rounded-full bg-primary mx-1.5 transition-all scale-125" data-step="1"></div>
+                        <div class="progress-dot w-2.5 h-2.5 rounded-full bg-gray-300 mx-1.5 transition-all" data-step="2"></div>
+                        <div class="progress-dot w-2.5 h-2.5 rounded-full bg-gray-300 mx-1.5 transition-all" data-step="3"></div>
+                        <div class="progress-dot w-2.5 h-2.5 rounded-full bg-gray-300 mx-1.5 transition-all" data-step="4"></div>
+                    </div>
+                    
+                    <div class="demo-controls flex justify-between mt-4">
+                        <button class="btn-secondary border-2 border-primary text-primary py-2 px-4 rounded font-semibold hover:bg-primary hover:text-white transition-all" id="prev-step">Previous</button>
+                        <button class="btn-primary bg-primary text-white py-2 px-4 rounded font-semibold hover:bg-primary-dark transition-all" id="next-step">Next Step</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features bg-gray-50 py-20 px-4" id="products">
+        <div class="section-header text-center mb-12 max-w-4xl mx-auto">
+            <div class="section-badge text-primary font-semibold uppercase text-sm tracking-wide mb-4">POWERFUL FEATURES</div>
+            <h2 class="text-4xl font-bold text-dark-bg mb-4">Integrated Risk Management Platform</h2>
+            <p class="text-light-text text-lg max-w-2xl mx-auto">Unify your GRC processes, harness AI-driven insights and stay ahead in an ever-evolving compliance landscape</p>
+        </div>
+
+        <div class="features-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            <div class="feature-card bg-white p-8 rounded-xl shadow-md hover:-translate-y-2 transition-all duration-300 border border-light-green-bg">
+              <div class="feature-icon w-12 h-12 bg-light-green-bg rounded-lg flex items-center justify-center mb-4">
+    <img src="risk.png" alt="icon" class="w-8 h-8 object-contain">
+</div>
+                <h3 class="text-xl font-semibold text-dark-bg mb-2">Risk Management</h3>
+                <p class="text-light-text">Identify, assess, and mitigate risks across your organization with a unified risk management framework</p>
+            </div>
+
+            <div class="feature-card bg-white p-8 rounded-xl shadow-md hover:-translate-y-2 transition-all duration-300 border border-light-green-bg">
+                 <div class="feature-icon w-12 h-12 bg-light-green-bg rounded-lg flex items-center justify-center mb-4">
+    <img src="compilance.png" alt="icon" class="w-8 h-8 object-contain">
+</div>
+                <h3 class="text-xl font-semibold text-dark-bg mb-2">Compliance Automation</h3>
+                <p class="text-light-text">Stay ahead of regulatory requirements with automated compliance tracking and reporting</p>
+            </div>
+
+            <div class="feature-card bg-white p-8 rounded-xl shadow-md hover:-translate-y-2 transition-all duration-300 border border-light-green-bg">
+               <div class="feature-icon w-12 h-12 bg-light-green-bg rounded-lg flex items-center justify-center mb-4">
+    <img src="real.png" alt="icon" class="w-8 h-8 object-contain">
+                </div>
+                <h3 class="text-xl font-semibold text-dark-bg mb-2">Real-Time Analytics</h3>
+                <p class="text-light-text">Make data-driven decisions with comprehensive dashboards and real-time GRC analytics</p>
+            </div>
+
+            <div class="feature-card bg-white p-8 rounded-xl shadow-md hover:-translate-y-2 transition-all duration-300 border border-light-green-bg">
+                <div class="feature-icon w-12 h-12 bg-light-green-bg rounded-lg flex items-center justify-center mb-4">
+    <img src="third.png" alt="icon" class="w-8 h-8 object-contain">
+                </div>
+                <h3 class="text-xl font-semibold text-dark-bg mb-2">Third-Party Risk</h3>
+                <p class="text-light-text">Monitor and manage risks associated with third-party vendors and suppliers</p>
+            </div>
+
+            <div class="feature-card bg-white p-8 rounded-xl shadow-md hover:-translate-y-2 transition-all duration-300 border border-light-green-bg">
+                 <div class="feature-icon w-12 h-12 bg-light-green-bg rounded-lg flex items-center justify-center mb-4">
+    <img src="audit.png" alt="icon" class="w-8 h-8 object-contain">
+                </div>
+                <h3 class="text-xl font-semibold text-dark-bg mb-2">Audit Management</h3>
+                <p class="text-light-text">Streamline audit planning, execution, and reporting with integrated audit tools</p>
+            </div>
+
+            <div class="feature-card bg-white p-8 rounded-xl shadow-md hover:-translate-y-2 transition-all duration-300 border border-light-green-bg">
+            <div class="feature-icon w-12 h-12 bg-light-green-bg rounded-lg flex items-center justify-center mb-4">
+    <img src="enterprise.png" alt="icon" class="w-8 h-8 object-contain">
+                </div>
+                <h3 class="text-xl font-semibold text-dark-bg mb-2">Enterprise Integration</h3>
+                <p class="text-light-text">Seamlessly integrate with existing business systems and centralize data</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions bg-white py-20 px-4" id="solutions">
+        <div class="section-header text-center mb-12 max-w-4xl mx-auto">
+            <div class="section-badge text-primary font-semibold uppercase text-sm tracking-wide mb-4">INDUSTRIES</div>
+            <h2 class="text-4xl font-bold text-dark-bg mb-4">Tailored Solutions for Every Need</h2>
+            <p class="text-light-text text-lg max-w-2xl mx-auto">Industry-specific solutions built for your organization's unique requirements</p>
+        </div>
+
+        <div class="solutions-grid grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-7xl mx-auto">
+            <div class="solution-item bg-gray-50 p-8 rounded-xl border border-light-green-bg">
+                <h3 class="text-2xl font-semibold text-dark-bg mb-4">Enterprise Risk</h3>
+                <p class="text-light-text mb-6">Comprehensive risk management for large organizations with complex compliance requirements</p>
+                <ul class="solution-list list-none mb-6">
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Operational Risk</li>
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Financial Risk</li>
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Strategic Risk</li>
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Reputational Risk</li>
+                </ul>
+                <a href="#" class="learn-more text-primary font-semibold inline-flex items-center gap-2 hover:gap-4 transition-all">Learn More →</a>
+            </div>
+
+            <div class="solution-item bg-gray-50 p-8 rounded-xl border border-light-green-bg">
+                <h3 class="text-2xl font-semibold text-dark-bg mb-4">IT & Cyber Risk</h3>
+                <p class="text-light-text mb-6">Protect your digital assets with comprehensive IT risk management and cyber security controls</p>
+                <ul class="solution-list list-none mb-6">
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> IT Asset Governance</li>
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Business Continuity</li>
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Network Risk</li>
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Security Controls</li>
+                </ul>
+                <a href="#" class="learn-more text-primary font-semibold inline-flex items-center gap-2 hover:gap-4 transition-all">Learn More →</a>
+            </div>
+
+            <div class="solution-item bg-gray-50 p-8 rounded-xl border border-light-green-bg">
+                <h3 class="text-2xl font-semibold text-dark-bg mb-4">Audit & Controls</h3>
+                <p class="text-light-text mb-6">Streamline audit processes with powerful audit tracking and control automation</p>
+                <ul class="solution-list list-none mb-6">
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Internal Audit</li>
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> SOX Compliance</li>
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Control Management</li>
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Policy Management</li>
+                </ul>
+                <a href="#" class="learn-more text-primary font-semibold inline-flex items-center gap-2 hover:gap-4 transition-all">Learn More →</a>
+            </div>
+
+            <div class="solution-item bg-gray-50 p-8 rounded-xl border border-light-green-bg">
+                <h3 class="text-2xl font-semibold text-dark-bg mb-4">Compliance</h3>
+                <p class="text-light-text mb-6">Stay ahead of regulatory demands with automated compliance monitoring</p>
+                <ul class="solution-list list-none mb-6">
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Reg. Compliance</li>
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Reg. Change & Scans</li>
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Obligations</li>
+                    <li class="py-2 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Training & Awareness</li>
+                </ul>
+                <a href="#" class="learn-more text-primary font-semibold inline-flex items-center gap-2 hover:gap-4 transition-all">Learn More →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Content Section -->
+    <section class="benefits bg-gradient-to-br from-white to-light-green-bg py-20 px-4">
+        <div class="section-header text-center mb-12 max-w-4xl mx-auto">
+            <div class="section-badge text-primary font-semibold uppercase text-sm tracking-wide mb-4">WHY CHOOSE GRC WISDOM</div>
+            <h2 class="text-4xl font-bold text-dark-bg mb-4">Transform Your GRC Strategy</h2>
+            <p class="text-light-text text-lg max-w-2xl mx-auto">Discover how our AI-powered platform delivers measurable results across your organization</p>
+        </div>
+
+        <div class="benefits-container max-w-7xl mx-auto">
+            <div class="benefits-grid grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="benefits-content">
+                    <div class="benefit-item mb-8">
+                        <div class="benefit-header flex items-center mb-4">
+                            <div class="benefit-icon w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl mr-4">📈</div>
+                            <h3 class="text-xl font-semibold text-dark-bg">Increase Efficiency by 40%</h3>
+                        </div>
+                        <p class="text-light-text">Automate manual processes and reduce time spent on compliance tasks with our intelligent workflows and AI-powered recommendations.</p>
+                    </div>
+                    
+                    <div class="benefit-item mb-8">
+                        <div class="benefit-header flex items-center mb-4">
+                            <div class="benefit-icon w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl mr-4">💰</div>
+                            <h3 class="text-xl font-semibold text-dark-bg">Reduce Compliance Costs</h3>
+                        </div>
+                        <p class="text-light-text">Cut compliance costs by up to 30% through automation, reduced audit times, and elimination of redundant processes.</p>
+                    </div>
+                    
+                    <div class="benefit-item mb-8">
+                        <div class="benefit-header flex items-center mb-4">
+                            <div class="benefit-icon w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl mr-4">🛡️</div>
+                            <h3 class="text-xl font-semibold text-dark-bg">Proactive Risk Management</h3>
+                        </div>
+                        <p class="text-light-text">Identify and mitigate risks before they become issues with our predictive analytics and real-time monitoring capabilities.</p>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-header flex items-center mb-4">
+                            <div class="benefit-icon w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl mr-4">🌐</div>
+                            <h3 class="text-xl font-semibold text-dark-bg">Global Compliance Coverage</h3>
+                        </div>
+                        <p class="text-light-text">Stay compliant with regulations across multiple jurisdictions with our comprehensive regulatory database and automated updates.</p>
+                    </div>
+                </div>
+                
+                <div class="benefits-visualization bg-white p-8 rounded-xl shadow-lg border border-light-green-bg">
+                    <h3 class="text-2xl font-bold text-dark-bg mb-6 text-center">Impact Metrics</h3>
+                    <div class="metrics-grid grid grid-cols-2 gap-6">
+                        <div class="metric-item bg-light-green-bg p-4 rounded-lg text-center">
+                            <div class="metric-value text-3xl font-bold text-primary mb-2">40%</div>
+                            <div class="metric-label text-dark-text text-sm">Faster Compliance</div>
+                        </div>
+                        <div class="metric-item bg-light-green-bg p-4 rounded-lg text-center">
+                            <div class="metric-value text-3xl font-bold text-primary mb-2">30%</div>
+                            <div class="metric-label text-dark-text text-sm">Cost Reduction</div>
+                        </div>
+                        <div class="metric-item bg-light-green-bg p-4 rounded-lg text-center">
+                            <div class="metric-value text-3xl font-bold text-primary mb-2">85%</div>
+                            <div class="metric-label text-dark-text text-sm">Risk Visibility</div>
+                        </div>
+                        <div class="metric-item bg-light-green-bg p-4 rounded-lg text-center">
+                            <div class="metric-value text-3xl font-bold text-primary mb-2">95%</div>
+                            <div class="metric-label text-dark-text text-sm">Audit Success</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-chart mt-8">
+                        <canvas id="impactChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heatmap Section -->
+    <section class="heatmap-section bg-gray-50 py-20 px-4">
+        <div class="heatmap-container max-w-7xl mx-auto bg-white p-8 rounded-xl shadow-md border border-light-green-bg">
+            <div class="heatmap-header text-center mb-8">
+                <div class="section-badge text-primary font-semibold uppercase text-sm tracking-wide mb-4">RISK VISUALIZATION</div>
+                <h2 class="text-3xl font-bold text-dark-bg mb-4">Risk Heatmap Analysis</h2>
+                <p class="text-light-text max-w-2xl mx-auto">Visualize and prioritize risks across your organization with our interactive heatmap</p>
+            </div>
+            
+            <div class="heatmap-controls flex justify-center gap-4 mb-8">
+                <button class="active bg-primary text-white py-2 px-4 rounded cursor-pointer transition-all" data-type="enterprise">Enterprise Risk</button>
+                <button class="bg-gray-200 py-2 px-4 rounded cursor-pointer transition-all hover:bg-gray-300" data-type="cyber">Cyber Risk</button>
+                <button class="bg-gray-200 py-2 px-4 rounded cursor-pointer transition-all hover:bg-gray-300" data-type="compliance">Compliance Risk</button>
+            </div>
+            
+            <div class="heatmap-chart-container h-96 relative">
+                <canvas id="heatmapChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing bg-gray-50 py-20 px-4" id="pricing">
+        <div class="section-header text-center mb-12 max-w-4xl mx-auto">
+            <div class="section-badge text-primary font-semibold uppercase text-sm tracking-wide mb-4">PRICING</div>
+            <h2 class="text-4xl font-bold text-dark-bg mb-4">Choose Your Plan</h2>
+            <p class="text-light-text text-lg max-w-2xl mx-auto">Flexible pricing that scales with your organization's needs and complexity</p>
+        </div>
+
+        <div class="pricing-grid grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            <div class="pricing-card bg-white p-8 rounded-xl shadow-md hover:-translate-y-2 transition-all duration-300 border border-light-green-bg relative">
+                <h3 class="text-2xl font-semibold text-dark-bg mb-2">Starter</h3>
+                <div class="price text-4xl font-bold text-dark-bg my-4">$499<span class="text-lg text-light-text font-normal">/month</span></div>
+                <p class="price-desc text-light-text mb-8 text-sm">For small teams getting started with GRC</p>
+                <ul class="pricing-features list-none mb-8">
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Up to 10 users</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Risk Management</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Compliance Tracking</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Basic Reporting</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Email Support</li>
+                    <li class="py-3 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Mobile App Access</li>
+                </ul>
+                <button class="btn-primary bg-primary text-white w-full py-3 rounded-lg font-semibold hover:bg-primary-dark transition-all get-started-pricing">Get Started</button>
+            </div>
+
+            <div class="pricing-card bg-white p-8 rounded-xl shadow-lg hover:-translate-y-2 transition-all duration-300 border-2 border-primary relative">
+                <div class="popular-badge absolute -top-4 left-1/2 transform -translate-x-1/2 bg-primary text-white py-2 px-4 rounded-full text-sm font-semibold">MOST POPULAR</div>
+                <h3 class="text-2xl font-semibold text-dark-bg mb-2">Professional</h3>
+                <div class="price text-4xl font-bold text-dark-bg my-4">$1,499<span class="text-lg text-light-text font-normal">/month</span></div>
+                <p class="price-desc text-light-text mb-8 text-sm">For growing organizations with advanced needs</p>
+                <ul class="pricing-features list-none mb-8">
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Up to 50 users</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Everything in Starter</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Audit Management</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Third-Party Risk</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Advanced Analytics</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> API Access</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Priority Support</li>
+                    <li class="py-3 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> Custom Branding</li>
+                </ul>
+                <button class="btn-primary bg-primary text-white w-full py-3 rounded-lg font-semibold hover:bg-primary-dark transition-all get-started-pricing">Get Started</button>
+            </div>
+
+            <div class="pricing-card bg-white p-8 rounded-xl shadow-md hover:-translate-y-2 transition-all duration-300 border border-light-green-bg relative">
+                <h3 class="text-2xl font-semibold text-dark-bg mb-2">Enterprise</h3>
+                <div class="price text-4xl font-bold text-dark-bg my-4">Custom</div>
+                <p class="price-desc text-light-text mb-8 text-sm">For large enterprises with complex requirements</p>
+                <ul class="pricing-features list-none mb-8">
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Unlimited users</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Everything in Professional</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> AI-Powered Insights</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Custom Integrations</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> Dedicated Success Manager</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> 24/7 Support</li>
+                    <li class="py-3 text-dark-text relative pl-6 border-b border-gray-200"><span class="text-primary absolute left-0 font-bold">✓</span> SLA Guarantee</li>
+                    <li class="py-3 text-dark-text relative pl-6"><span class="text-primary absolute left-0 font-bold">✓</span> On-Premise Deployment</li>
+                </ul>
+                <button class="btn-primary bg-primary text-white w-full py-3 rounded-lg font-semibold hover:bg-primary-dark transition-all get-started-pricing">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials bg-white py-20 px-4">
+        <div class="section-header text-center mb-12 max-w-4xl mx-auto">
+            <div class="section-badge text-primary font-semibold uppercase text-sm tracking-wide mb-4">TRUSTED WORLDWIDE</div>
+            <h2 class="text-4xl font-bold text-dark-bg mb-4">Built by experts. Trusted by thousands.</h2>
+        </div>
+
+        <div class="testimonial-quote max-w-4xl mx-auto text-center text-dark-text text-lg leading-relaxed italic mb-12">
+            "GRC Wisdom was born from a decade-long research career managing cyber governance, risk, and compliance responsibilities in all sectors. We believe that effective GRC shouldn't require expensive tools or advanced degrees. Our platform combines the sophisticated needs of enterprise GRC tools with the simplicity of modern tech applications. Whether you're a startup, building your first compliance framework or an enterprise managing regulatory requirements, GRC Wisdom scales with you."
+        </div>
+
+        <div class="features-bottom grid grid-cols-1 md:grid-cols-3 gap-12 max-w-7xl mx-auto">
+            <div class="feature-bottom text-center">
+                <div class="feature-bottom-icon w-16 h-16 bg-light-green-bg rounded-full flex items-center justify-center text-2xl mb-4 mx-auto text-primary">🤖</div>
+                <h3 class="text-xl font-semibold text-dark-bg mb-4">AI-Powered Intelligence</h3>
+                <p class="text-light-text">Leverage cutting-edge AI to automatically risk assessments, predict compliance issues, and recommend actions based on patterns and best practices</p>
+            </div>
+
+            <div class="feature-bottom text-center">
+                <div class="feature-bottom-icon w-16 h-16 bg-light-green-bg rounded-full flex items-center justify-center text-2xl mb-4 mx-auto text-primary">🎯</div>
+                <h3 class="text-xl font-semibold text-dark-bg mb-4">Strategic Direction</h3>
+                <p class="text-light-text">Align your GRC strategy with business objectives through intuitive dashboards and actionable insights that drive better decision-making at every level</p>
+            </div>
+
+            <div class="feature-bottom text-center">
+                <div class="feature-bottom-icon w-16 h-16 bg-light-green-bg rounded-full flex items-center justify-center text-2xl mb-4 mx-auto text-primary">🔐</div>
+                <h3 class="text-xl font-semibold text-dark-bg mb-4">Agile Implementation</h3>
+                <p class="text-light-text">Set up and running in days, not months. Our intuitive onboarding process and pre-built templates ensure quick time-to-value with minimal disruption</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta bg-gradient-to-br from-dark-bg to-slate-700 text-white py-20 px-4 text-center">
+        <h2 class="text-4xl font-bold mb-4">Ready to Transform Your GRC?</h2>
+        <p class="text-slate-300 max-w-2xl mx-auto mb-8 text-lg">Join thousands of organizations already using AI to simplify their governance, risk, and compliance</p>
+        <div class="cta-buttons flex gap-4 justify-center">
+            <button class="btn-primary bg-primary text-white py-3 px-6 rounded-lg font-semibold hover:bg-primary-dark transition-all" id="cta-get-started-btn">Get Started</button>
+            <button class="btn-secondary border-2 border-white text-white py-3 px-6 rounded-lg font-semibold hover:bg-white hover:text-dark-bg transition-all" id="cta-request-demo-btn">Request Demo</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 px-4">
+        <div class="footer-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 max-w-7xl mx-auto mb-8">
+            <div class="footer-section">
+                <h4 class="text-white text-lg font-semibold mb-4">GRC Wisdom</h4>
+                <p class="text-sm mb-4">AI-powered governance, risk, and compliance solutions for modern enterprises.</p>
+                <div class="social-links flex gap-3 mt-4">
+                    <a href="#" class="w-9 h-9 bg-slate-800 rounded-full flex items-center justify-center text-slate-400 hover:bg-primary hover:text-white transition-all">𝕏</a>
+                    <a href="#" class="w-9 h-9 bg-slate-800 rounded-full flex items-center justify-center text-slate-400 hover:bg-primary hover:text-white transition-all">in</a>
+                    <a href="#" class="w-9 h-9 bg-slate-800 rounded-full flex items-center justify-center text-slate-400 hover:bg-primary hover:text-white transition-all">f</a>
+                    <a href="#" class="w-9 h-9 bg-slate-800 rounded-full flex items-center justify-center text-slate-400 hover:bg-primary hover:text-white transition-all">📷</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="text-white text-lg font-semibold mb-4">Product</h4>
+                <ul class="footer-links list-none">
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Features</a></li>
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Pricing</a></li>
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Security</a></li>
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Roadmap</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="text-white text-lg font-semibold mb-4">Company</h4>
+                <ul class="footer-links list-none">
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">About</a></li>
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Careers</a></li>
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Blog</a></li>
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Press</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="text-white text-lg font-semibold mb-4">Resources</h4>
+                <ul class="footer-links list-none">
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Documentation</a></li>
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Help Center</a></li>
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Community</a></li>
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="text-white text-lg font-semibold mb-4">Legal</h4>
+                <ul class="footer-links list-none">
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Privacy Policy</a></li>
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Terms of Service</a></li>
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">Cookie Policy</a></li>
+                    <li class="mb-2"><a href="#" class="text-slate-400 hover:text-primary transition-colors">GDPR</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom text-center pt-8 border-t border-slate-800 text-sm text-slate-500">
+            <p>© 2025 GRC Wisdom. All rights reserved. | Built with security and compliance by Konik</p>
+        </div>
+    </footer>
+
+    <!-- Request Demo Modal -->
+    <div class="modal fixed inset-0 bg-black/50 z-50 hidden justify-center items-center" id="demoModal">
+        <div class="modal-content bg-white p-8 rounded-xl w-full max-w-md shadow-2xl">
+            <div class="modal-header flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-dark-bg">Request a Demo</h2>
+                <button class="close-btn text-2xl text-light-text cursor-pointer">&times;</button>
+            </div>
+            <form id="demoForm">
+                <div class="form-group mb-6">
+                    <label for="name" class="block text-dark-text font-medium mb-2">Full Name</label>
+                    <input type="text" id="name" name="name" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                </div>
+                <div class="form-group mb-6">
+                    <label for="email" class="block text-dark-text font-medium mb-2">Email Address</label>
+                    <input type="email" id="email" name="email" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                </div>
+                <div class="form-group mb-6">
+                    <label for="company" class="block text-dark-text font-medium mb-2">Company</label>
+                    <input type="text" id="company" name="company" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                </div>
+                <div class="form-group mb-6">
+                    <label for="role" class="block text-dark-text font-medium mb-2">Job Role</label>
+                    <select id="role" name="role" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                        <option value="">Select your role</option>
+                        <option value="CISO">CISO</option>
+                        <option value="Risk Manager">Risk Manager</option>
+                        <option value="Compliance Officer">Compliance Officer</option>
+                        <option value="IT Manager">IT Manager</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group mb-6">
+                    <label for="message" class="block text-dark-text font-medium mb-2">Additional Information</label>
+                    <textarea id="message" name="message" class="w-full p-3 border border-gray-300 rounded-lg min-h-[100px]" placeholder="Tell us about your GRC needs..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn bg-primary text-white w-full p-3 rounded-lg font-semibold hover:bg-primary-dark transition-all">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Video Demo Modal -->
+    <div class="video-modal fixed inset-0 bg-black/90 z-50 hidden justify-center items-center" id="videoModal">
+        <div class="video-modal-content w-full max-w-4xl relative">
+            <div class="video-modal-header flex justify-between items-center mb-4 text-white">
+                <h2 class="text-2xl font-bold">GRC Wisdom Demo</h2>
+                <button class="video-close-btn text-3xl cursor-pointer">&times;</button>
+            </div>
+            <div class="video-container relative w-full pb-[56.25%] h-0">
+                <video id="demoVideo" class="absolute top-0 left-0 w-full h-full rounded-xl" controls>
+                    <source src="demo-video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interactive Demo Functionality
+        let currentStep = 1;
+        const totalSteps = 4;
+        
+        const prevBtn = document.getElementById('prev-step');
+        const nextBtn = document.getElementById('next-step');
+        const progressDots = document.querySelectorAll('.progress-dot');
+        const demoResults = document.getElementById('demoResults');
+        
+        function updateDemoStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.demo-step').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('active');
+            });
+            
+            // Show current step
+            const currentStepEl = document.getElementById(`step${step}`);
+            currentStepEl.classList.remove('hidden');
+            currentStepEl.classList.add('active');
+            
+            // Update progress dots
+            progressDots.forEach(dot => {
+                const dotStep = parseInt(dot.getAttribute('data-step'));
+                if (dotStep === step) {
+                    dot.classList.add('bg-primary', 'scale-125');
+                    dot.classList.remove('bg-gray-300');
+                } else {
+                    dot.classList.remove('bg-primary', 'scale-125');
+                    dot.classList.add('bg-gray-300');
+                }
+            });
+            
+            // Update button states
+            prevBtn.disabled = step === 1;
+            
+            if (step === totalSteps) {
+                nextBtn.textContent = 'See Results';
+                demoResults.classList.remove('hidden');
+            } else {
+                nextBtn.textContent = 'Next Step';
+                demoResults.classList.add('hidden');
+            }
+            
+            currentStep = step;
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                updateDemoStep(currentStep - 1);
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                updateDemoStep(currentStep + 1);
+            } else {
+                // If on last step, restart the demo
+                updateDemoStep(1);
+            }
+        });
+        
+        // Initialize demo
+        updateDemoStep(1);
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Get Started button handlers
+        document.querySelectorAll('#nav-get-started-btn, #hero-get-started-btn, #cta-get-started-btn, .get-started-pricing').forEach(button => {
+            button.addEventListener('click', function() {
+                // Redirect to the Get Started page
+                window.location.href = 'home.html';
+            });
+        });
+
+        // Request Demo button handlers
+        document.querySelectorAll('#request-demo-btn, #cta-request-demo-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Show the demo modal
+                document.getElementById('demoModal').classList.remove('hidden');
+                document.getElementById('demoModal').classList.add('flex');
+            });
+        });
+
+        // Modal functionality
+        const demoModal = document.getElementById('demoModal');
+        const videoModal = document.getElementById('videoModal');
+        const closeBtn = document.querySelector('.close-btn');
+        const videoCloseBtn = document.querySelector('.video-close-btn');
+        const demoForm = document.getElementById('demoForm');
+        const demoVideo = document.getElementById('demoVideo');
+
+        closeBtn.addEventListener('click', function() {
+            demoModal.classList.add('hidden');
+            demoModal.classList.remove('flex');
+        });
+
+        videoCloseBtn.addEventListener('click', function() {
+            videoModal.classList.add('hidden');
+            videoModal.classList.remove('flex');
+            demoVideo.pause();
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === demoModal) {
+                demoModal.classList.add('hidden');
+                demoModal.classList.remove('flex');
+            }
+            if (event.target === videoModal) {
+                videoModal.classList.add('hidden');
+                videoModal.classList.remove('flex');
+                demoVideo.pause();
+            }
+        });
+
+        demoForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Here you would typically send the form data to a server
+            // For demonstration, we'll just show an alert and redirect
+            alert('Thank you for your demo request! We will contact you shortly.');
+            
+            // Redirect to login page after form submission
+            window.location.href = 'login.html';
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .solution-item, .pricing-card, .feature-bottom, .benefit-item').forEach(el => {
+            el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+            observer.observe(el);
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Heatmap Chart Implementation
+        const ctx = document.getElementById('heatmapChart').getContext('2d');
+        
+        // Sample data for different risk types
+        const riskData = {
+            enterprise: {
+                labels: ['Financial', 'Operational', 'Strategic', 'Compliance', 'Reputational'],
+                datasets: [{
+                    label: 'Risk Level',
+                    data: [65, 59, 80, 81, 56],
+                    backgroundColor: [
+                        'rgba(46, 125, 50, 0.7)',
+                        'rgba(76, 175, 80, 0.7)',
+                        'rgba(105, 240, 174, 0.7)',
+                        'rgba(129, 199, 132, 0.7)',
+                        'rgba(200, 230, 201, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgb(46, 125, 50)',
+                        'rgb(76, 175, 80)',
+                        'rgb(105, 240, 174)',
+                        'rgb(129, 199, 132)',
+                        'rgb(200, 230, 201)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            cyber: {
+                labels: ['Network', 'Application', 'Data', 'Endpoint', 'Cloud'],
+                datasets: [{
+                    label: 'Risk Level',
+                    data: [72, 85, 63, 78, 69],
+                    backgroundColor: [
+                        'rgba(46, 125, 50, 0.7)',
+                        'rgba(76, 175, 80, 0.7)',
+                        'rgba(105, 240, 174, 0.7)',
+                        'rgba(129, 199, 132, 0.7)',
+                        'rgba(200, 230, 201, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgb(46, 125, 50)',
+                        'rgb(76, 175, 80)',
+                        'rgb(105, 240, 174)',
+                        'rgb(129, 199, 132)',
+                        'rgb(200, 230, 201)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            compliance: {
+                labels: ['GDPR', 'SOX', 'HIPAA', 'PCI DSS', 'ISO 27001'],
+                datasets: [{
+                    label: 'Risk Level',
+                    data: [58, 76, 82, 67, 71],
+                    backgroundColor: [
+                        'rgba(46, 125, 50, 0.7)',
+                        'rgba(76, 175, 80, 0.7)',
+                        'rgba(105, 240, 174, 0.7)',
+                        'rgba(129, 199, 132, 0.7)',
+                        'rgba(200, 230, 201, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgb(46, 125, 50)',
+                        'rgb(76, 175, 80)',
+                        'rgb(105, 240, 174)',
+                        'rgb(129, 199, 132)',
+                        'rgb(200, 230, 201)'
+                    ],
+                    borderWidth: 1
+                }]
+            }
+        };
+
+        // Create initial chart
+        let heatmapChart = new Chart(ctx, {
+            type: 'bar',
+            data: riskData.enterprise,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Risk Heatmap - Enterprise Risk'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                label += context.parsed.y + '%';
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Risk Level (%)'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Risk Categories'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Heatmap controls functionality
+        document.querySelectorAll('.heatmap-controls button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.heatmap-controls button').forEach(btn => {
+                    btn.classList.remove('active', 'bg-primary', 'text-white');
+                    btn.classList.add('bg-gray-200');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active', 'bg-primary', 'text-white');
+                this.classList.remove('bg-gray-200');
+                
+                // Get the data type
+                const dataType = this.getAttribute('data-type');
+                
+                // Update chart data
+                heatmapChart.data = riskData[dataType];
+                
+                // Update chart title
+                heatmapChart.options.plugins.title.text = `Risk Heatmap - ${this.textContent}`;
+                
+                // Update the chart
+                heatmapChart.update();
+            });
+        });
+
+        // Impact Chart Implementation
+        const impactCtx = document.getElementById('impactChart').getContext('2d');
+        let impactChart = new Chart(impactCtx, {
+            type: 'line',
+            data: {
+                labels: ['Before GRC Wisdom', '3 Months', '6 Months', '9 Months', '12 Months'],
+                datasets: [{
+                    label: 'Compliance Efficiency',
+                    data: [40, 55, 70, 80, 90],
+                    borderColor: 'rgb(46, 125, 50)',
+                    backgroundColor: 'rgba(46, 125, 50, 0.1)',
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Compliance Efficiency Over Time'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Efficiency (%)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
